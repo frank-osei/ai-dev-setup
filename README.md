@@ -13,6 +13,16 @@ My setup for working with AI coding agents, and a fair test of three agents on t
 | `shootout/` | The task, the rules, and the results of the harness comparison |
 | `tests/` | Tests for the hooks and setup files, run on every push |
 
+### The safety hook in action
+
+I asked Claude Code to delete a folder. The hook stopped it before it ran, in both the Bash tool and the PowerShell tool:
+
+![Hook blocking rm -rf in the Bash tool](docs/hook-block-bash.png)
+
+![Hook blocking Remove-Item -Recurse in the PowerShell tool](docs/hook-block-powershell.png)
+
+The hook matches set patterns, so a delete written another way (for example `del /s`) could still get through. It's a safety net, not a guarantee.
+
 ## Harness shootout
 
 Same task, same starting commit, fresh session, for each agent. The task: add a `hospitals_within_radius` field to the `compare_places` tool in my [Ghana Health Access MCP](https://github.com/frank-osei/ghana-health-access-mcp) server, with a test. Full rules in [shootout/HOW_TO_RUN.md](shootout/HOW_TO_RUN.md).
