@@ -17,12 +17,20 @@ My setup for working with AI coding agents, and a fair test of three agents on t
 
 Same task, same starting commit, fresh session, for each agent. The task: add a `hospitals_within_radius` field to the `compare_places` tool in my [Ghana Health Access MCP](https://github.com/frank-osei/ghana-health-access-mcp) server, with a test. Full rules in [shootout/HOW_TO_RUN.md](shootout/HOW_TO_RUN.md).
 
-<!-- RESULTS: replace this line with the table from shootout/results.csv -->
+| Agent | Model | Time | Tests | New field | New test | Files changed | Notes |
+|---|---|---|---|---|---|---|---|
+| GitHub Copilot (VS Code, Agent mode) | Copilot Fusion (gpt-6-luna) | 37 s | 18 / 18 | Yes | No. Added 2 checks to an old test | 3 | Used 0.5 credits |
+| OpenCode + Ollama (local) | qwen3:8b, 32k context | 60 min (hit the cap) | 18 / 18 | No | No | 1 | Only wrote an unused YAML file with made-up data. Ran 60% CPU / 40% GPU on an RTX 2060 (6 GB) |
+| Claude Code (VS Code) | Opus 5.5, Medium | 1 min 34 s | 19 / 19 | Yes | Yes, with 2 cases | 3 | Flagged an edge case on its own. Restarted once after I declined its first edit by mistake |
 
+Raw scores: [shootout/results.csv](shootout/results.csv). Each attempt is saved on a `shootout/<agent>` branch in the Ghana Health Access MCP repo.
 ### What I learned
 
-<!-- 3 to 5 lines, written after the runs -->
-
+- Copilot was the fastest. Its code was right, but it skipped writing a real new test.
+- Claude Code was the only agent that did every part of the task. Its test also checked a "0 hospitals" case, which is where bugs like to hide.
+- A local 8B model on a 6 GB GPU isn't ready for agent work yet. In an hour it wrote one unused file and put a Ghana town in the sea near Australia.
+- Don't trust an agent's summary. Run the tests and read the diff yourself.
+- In Claude Code, pressing Esc or "No" stops the whole run. Read every permission box before you click.
 ## How to use this setup
 
 Copy the `.claude` folder and `templates/CLAUDE.md` into a project:
